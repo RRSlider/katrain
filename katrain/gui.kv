@@ -1191,11 +1191,11 @@
                                 on_release: controls.timer.paused = not controls.timer.paused
                             FocusButton:
                                 text: "Undo"
-                                on_release: root("undo","smart")
+                                on_release: root.__self__("undo","smart")
                             FocusButton:
                                 text: "Pass"
                                 disabled: not root.focus_pass_allowed
-                                on_release: root("play",None)
+                                on_release: root.__self__("play",None)
                             FocusButton:
                                 size_hint_x: 1.3
                                 text: "Analysis"
