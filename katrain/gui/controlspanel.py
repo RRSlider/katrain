@@ -58,6 +58,8 @@ class PlayAnalyzeSelect(FloatLayout):
             return
         self.save_ui_state()
         self.mode = new_mode
+        if new_mode == MODE_ANALYZE and self.katrain.focus_play:
+            self.katrain.set_focus_play(False)
         self.katrain.controls.timer_or_movetree.mode = self.mode
         self.load_ui_state()
         self.katrain.update_state()  # for lock ai even if nothing changed

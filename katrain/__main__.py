@@ -68,7 +68,7 @@ from kivy.core.clipboard import Clipboard
 from kivy.core.window import Window
 from kivy.lang import Builder
 from kivy.metrics import dp
-from kivy.properties import NumericProperty, ObjectProperty, StringProperty
+from kivy.properties import BooleanProperty, NumericProperty, ObjectProperty, StringProperty
 from kivy.resources import resource_add_path, resource_find
 from kivy.uix.popup import Popup
 from kivy.uix.screenmanager import Screen
@@ -126,6 +126,27 @@ class KaTrainGui(Screen, KaTrainBase):
     """Top level class responsible for tying everything together"""
 
     zen = NumericProperty(0)
+    focus_play = BooleanProperty(False)
+    focus_turn = StringProperty("Black to play")
+    focus_captures = StringProperty("")
+    focus_pass_allowed = BooleanProperty(False)
+
+    def set_focus_play(self, active):
+        if active and self.contributing:
+            return
+        if active and self.play_analyze_mode != MODE_PLAY:
+            self.play_mode.play.trigger_action(duration=0)
+        self.zen = 0
+        self.focus_play = active
+        self.board_gui.animating_pv = None
+        self.board_gui.redraw_trigger()
+        self.update_state(redraw_board=True)
+
+    def focus_analyze(self):
+        self.set_focus_play(False)
+        if self.play_analyze_mode != MODE_ANALYZE:
+            self.play_mode.analyze.trigger_action(duration=0)
+
     controls = ObjectProperty(None)
 
     def __init__(self, **kwargs):
@@ -238,6 +259,12 @@ class KaTrainGui(Screen, KaTrainBase):
     def update_gui(self, cn, redraw_board=False):
         # Handle prisoners and next player display
         prisoners = self.game.prisoner_count
+        if self.focus_play:
+            side = "Black" if cn.next_player == "B" else "White"
+            turn = f"{side} to play" if self.next_player_info.human else f"{side} thinking…"
+            self.focus_turn = f"{self.game.end_result or turn}   ·   Move {cn.depth}"
+            self.focus_captures = f"Captures   B {prisoners['B']}    W {prisoners['W']}"
+            self.focus_pass_allowed = self.next_player_info.human and not self.game.end_result
         top, bot = [w.__self__ for w in self.board_controls.circles]  # no weakref
         if self.next_player_info.player == "W":
             top, bot = bot, top
@@ -783,7 +810,12 @@ class KaTrainGui(Screen, KaTrainBase):
             self.board_gui.toggle_coordinates()
         elif keycode[1] in Theme.KEY_PAUSE_TIMER and not ctrl_pressed:
             self.controls.timer.paused = not self.controls.timer.paused
+        elif keycode[1] == "f4" and not ({"ctrl", "alt", "meta", "shift"} & set(modifiers)):
+            self.set_focus_play(not self.focus_play)
         elif keycode[1] in Theme.KEY_ZEN:
+            if self.focus_play:
+                self.set_focus_play(False)
+                return
             self.zen = (self.zen + 1) % 3
         elif keycode[1] in Theme.KEY_NAV_PREV:
             self("undo", 1 + shift_pressed * 9 + ctrl_pressed * 9999)

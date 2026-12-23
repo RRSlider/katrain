@@ -1,5 +1,19 @@
 # KaTrain · RRSlider desktop edition
 
+[Download the desktop edition](https://github.com/RRSlider/katrain/releases/latest)
+
+## Focus play
+
+Choose **Focus** beside Play and Analysis, or press **F4**. The board expands and hides the evaluation dots, ownership, move numbers, policy and variation markers. The toolbar keeps the next player, move count, captures, clock, Undo, Pass and game menu available. Click the clock to pause or resume it.
+
+| Focus | Same position in Analysis |
+| --- | --- |
+| ![Board with compact match toolbar](screenshots/focus.png) | ![Analysis panels and move suggestions restored](screenshots/focus-analysis.png) |
+
+Use **Analysis** or **Tab** to review the current position. **Full** or **F4** in Focus restores regular Play. Entering Focus from Analysis resumes Play, so an AI opponent can move. Focus changes the display only. It does not suspend KataGo or disable teaching rules. The new toolbar uses English labels.
+
+## Analysis presets
+
 AI-assisted changes to [Sander Land’s KaTrain](https://github.com/sanderland/katrain). **Light** in Engine Settings sets 80 visits, 10 fast visits and a 2-second search limit. **Standard** restores the upstream 500 / 25 / 8-second budget. Review or adjust the fields, then choose **Update Settings** to apply. Lower search limits can reduce analysis quality. They do not cap RAM or change your engine.
 
 For a machine without working OpenCL, choose an Eigen CPU build from the engine download list while online. See [engine setup](ENGINE.md). Existing upstream links and releases below refer to the original application.

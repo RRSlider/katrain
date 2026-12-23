@@ -612,7 +612,7 @@ class BadukPanWidget(Widget):
             # ownership - allow one move out of date for smooth animation,
             # drawn first so the board is shaded underneath all other elements.
             ownership = current_node.ownership or (current_node.parent and current_node.parent.ownership)
-            if katrain.analysis_controls.ownership.active and ownership:
+            if not katrain.focus_play and katrain.analysis_controls.ownership.active and ownership:
                 if (
                     current_node.children
                     and katrain.controls.status_state[1] == STATUS_TEACHING
@@ -633,7 +633,7 @@ class BadukPanWidget(Widget):
                     ownership_grid = var_to_grid(ownership, (board_size_x, board_size_y))
                     self.draw_territory(ownership_grid)
             # stones
-            all_dots_off = not katrain.analysis_controls.eval.active
+            all_dots_off = katrain.focus_play or not katrain.analysis_controls.eval.active
             has_stone = {}
             drawn_stone = {}
             for m in katrain.game.stones:
@@ -680,7 +680,7 @@ class BadukPanWidget(Widget):
                                 else None
                             ),
                             loss=loss_grid[m.coords[1]][m.coords[0]] if loss_grid else None,
-                            depth=node.depth if katrain.show_move_num else None,
+                            depth=node.depth if katrain.show_move_num and not katrain.focus_play else None,
                         )
                 realized_points_lost = node.parent_realized_points_lost
 
@@ -706,7 +706,7 @@ class BadukPanWidget(Widget):
 
             pass_btn = katrain.board_controls.pass_btn
             pass_btn.canvas.after.clear()
-            if katrain.analysis_controls.policy.active and policy:
+            if not katrain.focus_play and katrain.analysis_controls.policy.active and policy:
                 policy_grid = var_to_grid(policy, (board_size_x, board_size_y))
                 best_move_policy = max(*policy)
                 colors = Theme.EVAL_COLORS[self.trainer_config["theme"]]
@@ -907,12 +907,13 @@ class BadukPanWidget(Widget):
             # hints or PV
             hint_moves = []
             if (
-                katrain.analysis_controls.hints.active
+                not katrain.focus_play
+                and katrain.analysis_controls.hints.active
                 and not katrain.analysis_controls.policy.active
                 and not game_ended
             ):
                 hint_moves = current_node.candidate_moves
-            elif katrain.controls.status_state[1] == STATUS_TEACHING:  # show score hint for teaching  undo
+            elif not katrain.focus_play and katrain.controls.status_state[1] == STATUS_TEACHING:  # show score hint for teaching  undo
                 hint_moves = [
                     m
                     for m in current_node.candidate_moves
@@ -1026,7 +1027,7 @@ class BadukPanWidget(Widget):
                             )
 
             # children of current moves in undo / review
-            if katrain.analysis_controls.show_children.active:
+            if not katrain.focus_play and katrain.analysis_controls.show_children.active:
                 for child_node in current_node.children:
                     move = child_node.move
                     if move and move.coords is not None:
