@@ -364,11 +364,19 @@
         ConfigSectionGridLayout:
             cols: 2
 
+            SizedRectangleButton:
+                text: "Light"
+                on_press: root.set_analysis_budget(80, 10, 2.0)
+            SizedRectangleButton:
+                text: "Standard"
+                on_press: root.set_analysis_budget(500, 25, 8.0)
+
             DescriptionLabel:
                 text: i18n._("engine:max_visits")
                 size_hint_x: 1.5
             AnchorLayout:
                 LabelledIntInput:
+                    id: budget_max_visits
                     input_property: "engine/max_visits"
 
             DescriptionLabel:
@@ -376,6 +384,7 @@
                 size_hint_x: 1.5
             AnchorLayout:
                 LabelledIntInput:
+                    id: budget_fast_visits
                     input_property: "engine/fast_visits"
 
             DescriptionLabel:
@@ -383,6 +392,7 @@
                 size_hint_x: 1.5
             AnchorLayout:
                 LabelledFloatInput:
+                    id: budget_max_time
                     input_property: "engine/max_time"
                     hint_text: i18n._("engine:time:hint")
 

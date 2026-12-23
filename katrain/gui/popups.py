@@ -876,6 +876,12 @@ class ConfigPopup(BaseConfigPopup):
         App.get_running_app().bind(language=self.check_models)
         App.get_running_app().bind(language=self.check_katas)
 
+    def set_analysis_budget(self, visits, fast, seconds):
+        """Stage values in the form. Only Update Settings commits them."""
+        self.ids.budget_max_visits.text = str(visits)
+        self.ids.budget_fast_visits.text = str(fast)
+        self.ids.budget_max_time.text = str(seconds)
+
     def select_engine_tab(self, *_args):
         # The active tab is authoritative for which engine is used; pick it based on the current config.
         backend = resolve_engine_backend(self.katrain.config("engine"))

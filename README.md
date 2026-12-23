@@ -1,3 +1,9 @@
+# KaTrain · RRSlider desktop edition
+
+AI-assisted changes to [Sander Land’s KaTrain](https://github.com/sanderland/katrain). **Light** in Engine Settings sets 80 visits, 10 fast visits and a 2-second search limit. **Standard** restores the upstream 500 / 25 / 8-second budget. Review or adjust the fields, then choose **Update Settings** to apply. Lower search limits can reduce analysis quality. They do not cap RAM or change your engine.
+
+For a machine without working OpenCL, choose an Eigen CPU build from the engine download list while online. See [engine setup](ENGINE.md). Existing upstream links and releases below refer to the original application.
+
 # <a name="manual"></a> KaTrain
 
 [![Latest Release](https://img.shields.io/github/release/sanderland/katrain?label=download)](https://github.com/sanderland/katrain/releases)
